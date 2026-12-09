@@ -2,7 +2,7 @@
 
 A multi-tenant website and back office for small car repair workshops in Spain.
 Each workshop (tenant) gets a public site with services, prices and online booking,
-a guided chatbot for quotes and appointments, and an admin area for the day's work,
+a guided, rules-based chatbot for quotes and appointments, and an admin area for the day's work,
 calendar, customers, vehicles and quotes. It follows Spanish consumer and privacy
 rules (cookie consent, legal pages, IVA-inclusive prices).
 
@@ -23,7 +23,9 @@ the repository owner.
 ## Local development
 
 Requires Node 24 (see `.nvmrc`) and the PocketBase binary in the repo root
-(`scripts/setup-pocketbase.sh` downloads it).
+(`scripts/setup-pocketbase.sh` downloads it; on a machine without internet, copy
+the `pocketbase` binary in by hand). Fonts are bundled, so `npm run build` needs
+no network once packages are installed.
 
 ```bash
 cp .env.example .env.local   # demo tenant: talleres-ribera

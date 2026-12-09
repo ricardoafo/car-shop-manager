@@ -9,7 +9,6 @@ import { saveAppointment, saveQuoteRequest } from '@/actions/chatbot';
 import { getAvailableSlots, bookSlot, type AvailableSlot } from '@/actions/slots';
 import { calcOilRecommendation, estimateOilDate } from '@/lib/oil';
 import { matchOptionByNlp, classifyIntent } from '@/lib/nlp/classifier';
-import { resolveWithClaude } from '@/actions/nlp';
 import { readSlotCache, writeSlotCache, clearSlotCache } from '@/core/chatbot/slot-cache';
 import { MOTION } from '@/lib/motion';
 import { VehicleCard } from '@/core/chatbot/components/VehicleCard';
@@ -339,7 +338,7 @@ export function ChatEngine({ flow, tenantId, phone, businessName, policyUrl, pol
     if (currentNode?.next) goToNode(currentNode.next);
   }
 
-  async function handleNlpSubmit() {
+  function handleNlpSubmit() {
     const val = nlpInput.trim();
     if (!val || !currentNode?.options) return;
     const options = currentNode.options as Array<FlowOption & { value?: string }>;
@@ -359,15 +358,7 @@ export function ChatEngine({ flow, tenantId, phone, businessName, policyUrl, pol
       return;
     }
 
-    // Tier-2: Claude fallback — silent degradation on rate limit / no key
-    setIsTyping(true);
-    const remote = await resolveWithClaude(val, options, currentNodeId);
-    setIsTyping(false);
-    if (remote) {
-      handleOptionSelect(options[remote.index] as FlowOption & { value?: string });
-    } else {
-      addBotMessage('No te he entendido. Por favor, elige una de las opciones.', 200);
-    }
+    addBotMessage('No te he entendido. Por favor, elige una de las opciones.', 200);
   }
 
   function start() {
@@ -437,7 +428,7 @@ export function ChatEngine({ flow, tenantId, phone, businessName, policyUrl, pol
             animate={{ opacity: 1 }}
             className="flex flex-col items-center justify-center h-full gap-4 py-8"
           >
-            <div className="chat-avatar" style={{ width: 48, height: 48, fontSize: 16 }}>AM</div>
+            <div className="chat-avatar" style={{ width: 48, height: 48, fontSize: 16 }}>TR</div>
             <div className="text-center" style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
               <p style={{ fontWeight: 600, fontSize: 14, color: 'var(--fg)' }}>Hola, soy Andrés de {businessName}</p>
               <p style={{ fontSize: 12, color: 'var(--fg-muted)' }}>Puedo ayudarte a reservar cita en minutos.</p>

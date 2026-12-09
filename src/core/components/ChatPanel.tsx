@@ -85,7 +85,7 @@ export default function ChatPanel(props: Props) {
               style={{ borderBottom: '1px solid var(--border)', background: 'var(--card)' }}
             >
               <div className="flex items-center gap-3">
-                <div className="chat-avatar" aria-hidden>AM</div>
+                <div className="chat-avatar" aria-hidden>TR</div>
                 <div>
                   <p style={{ fontWeight: 600, fontSize: 14, color: 'var(--fg)', lineHeight: 1.2 }}>
                     Andrés · Talleres Ribera

@@ -1,4 +1,4 @@
-# FEAT-037 — Admin Back-Office Umbrella ("Blow the Client's Mind")
+# FEAT-037 — Admin Back-Office Umbrella
 
 > Umbrella spec. Coordinates 8 sub-FEATs (FEAT-043..050) that turn the existing admin (FEAT-013..020) into a 2026-class back-office for a small Spanish auto-workshop owner and 1–2 mechanics on tablets.
 > Status: PLANNING.

@@ -1,7 +1,7 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
-import { Archivo, Archivo_Black } from 'next/font/google';
+import localFont from 'next/font/local';
 import { ThemeProvider } from 'next-themes';
 import { CookieBanner } from '@/core/components/CookieBanner';
 import { InstallPrompt } from '@/core/components/pwa/InstallPrompt';
@@ -9,16 +9,19 @@ import { loadClientConfig } from '@/lib/config';
 import { getTenantId } from '@/lib/tenant';
 import './globals.css';
 
-const archivoBlack = Archivo_Black({
+// Fonts are bundled (SIL OFL 1.1, see src/app/fonts) so builds work offline.
+const archivoBlack = localFont({
+  src: './fonts/archivo-black-latin-400-normal.woff2',
   weight: '400',
-  subsets: ['latin'],
   display: 'swap',
   variable: '--font-archivo-black',
 });
 
-const archivo = Archivo({
-  weight: ['400', '500'],
-  subsets: ['latin'],
+const archivo = localFont({
+  src: [
+    { path: './fonts/archivo-latin-400-normal.woff2', weight: '400', style: 'normal' },
+    { path: './fonts/archivo-latin-500-normal.woff2', weight: '500', style: 'normal' },
+  ],
   display: 'swap',
   variable: '--font-archivo',
 });
@@ -31,12 +34,15 @@ export const metadata: Metadata = {
   description: `${config.tagline ?? 'Tu taller de confianza'} — ${config.address.city}`,
   icons: { icon: '/favicon.svg', shortcut: '/favicon.svg' },
   manifest: '/manifest.webmanifest',
-  themeColor: config.branding.primaryColor,
   appleWebApp: {
     capable: true,
     statusBarStyle: 'black-translucent',
     title: config.businessName,
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: config.branding.primaryColor,
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
