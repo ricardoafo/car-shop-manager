@@ -34,8 +34,14 @@ test.describe('Smoke — production critical path', () => {
   });
 
   test('WhatsApp link points to configured number', async ({ page }) => {
-    const wa = page.getByRole('link', { name: /WhatsApp/i }).first();
-    await expect(wa).toHaveAttribute('href', /wa\.me\/34600000999/);
+    const digits = (tenantConfig.contact.whatsapp ?? '').replace(/\D/g, '');
+    const wa = page.getByRole('link', { name: /WhatsApp/i });
+    if (digits) {
+      await expect(wa.first()).toHaveAttribute('href', `https://wa.me/${digits}`);
+    } else {
+      // A placeholder with no digits means no WhatsApp number: no link is shown.
+      await expect(wa).toHaveCount(0);
+    }
   });
 
   test('phone link uses tel: scheme', async ({ page }) => {
