@@ -24,7 +24,7 @@ We commit to:
 ## Scope
 
 In scope:
-- The application code in this repository (`src/`, `scripts/`, `infra/`, workflow files)
+- The application code in this repository (`src/`, `scripts/`, workflow files)
 - Deployed environments under `*.203-0-113-10.sslip.io`
 - The `pocketbase` database schemas defined in `src/schemas/`
 

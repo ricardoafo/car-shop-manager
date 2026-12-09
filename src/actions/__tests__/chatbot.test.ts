@@ -17,7 +17,7 @@ vi.mock('next/headers', () => ({
 vi.mock('@/lib/config', () => ({
   loadClientConfig: vi.fn().mockReturnValue({
     businessName: 'Talleres Ribera Test',
-    contact: { phone: '+34 000 000 000' },
+    contact: { phone: 'PHONE_PLACEHOLDER' },
     address: { street: 'Calle Test', city: 'Murcia' },
     branding: { primaryColor: '#c0392b' },
   }),
@@ -106,7 +106,7 @@ const BASE_PAYLOAD = {
   fuelType: 'gasolina',
   fechaPreferida: '2026-05-10T10:00:00.000Z',
   customerName: 'Ana García',
-  customerPhone: '+34 600 000 001',
+  customerPhone: 'PHONE_PLACEHOLDER',
   customerEmail: 'ANA@EXAMPLE.COM', // intentionally mixed-case to test normalisation
   serviceIds: [],
   policyVersion: 'v1',
@@ -397,7 +397,7 @@ describe('saveAppointment — failure handling', () => {
 
   it('filter-injection attempt via email does NOT match customer in different tenant', async () => {
     // Attacker-supplied email with PB filter metacharacters
-    const injectionEmail = 'victim@real.com" || "1"="1';
+    const injectionEmail = 'victim@example.com" || "1"="1';
     const customersGetFirstListItem = vi.fn().mockRejectedValue(new Error('not found'));
     const customersCreate = vi.fn().mockResolvedValue({ id: 'cust-new' });
     const customersGetOne = vi.fn().mockResolvedValue({ total_visits: 0, total_spent: 0 });

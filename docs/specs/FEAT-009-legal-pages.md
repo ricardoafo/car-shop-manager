@@ -78,7 +78,7 @@ Add to `clients/talleres-ribera/config.json`:
 "legal": {
   "cif": "B-XXXXXXXX",
   "registrationNumber": "MU-XXXX",
-  "dpoEmail": "privacidad@talleres-ribera.es",
+  "dpoEmail": "privacidad@talleresribera.example",
   "dataRetentionAppointments": "5 años",
   "dataRetentionConsent": "3 años"
 }

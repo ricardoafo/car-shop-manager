@@ -30,7 +30,7 @@ test.describe('Admin authentication', () => {
   test('shows error on bad credentials', async ({ page }) => {
     const login = new AdminLoginPage(page);
     await login.goto();
-    await login.login('wrong@email.com', 'wrongpassword');
+    await login.login('wrong@example.com', 'wrongpassword');
     await login.expectError();
   });
 

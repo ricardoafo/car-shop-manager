@@ -57,7 +57,7 @@ function defaultProps() {
   return {
     flow: FLOW,
     tenantId: 'talleres-ribera',
-    phone: '912345678',
+    phone: 'PHONE_PLACEHOLDER',
     businessName: 'Talleres Ribera',
     policyUrl: '/privacidad',
     policyVersion: '1.0',

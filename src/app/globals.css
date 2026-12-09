@@ -112,6 +112,10 @@
 
 /* ── Design-source raw vars (for utility CSS portability) ── */
 :root {
+  /* Display and body stacks use fonts installed on the system. */
+  --font-archivo-black: 'Arial Black', 'Helvetica Neue', Arial, sans-serif;
+  --font-archivo: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
   --bg: var(--color-background);
   --fg: var(--color-foreground);
   --fg-muted: var(--color-muted-foreground);

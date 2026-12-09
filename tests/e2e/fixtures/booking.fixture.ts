@@ -6,7 +6,7 @@ export const bookingFixture = {
     currentKm: '62000',
     plate: '1234ABC',
     name: 'Test Usuario QA',
-    phone: '+34 600 111 222',
+    phone: 'PHONE_PLACEHOLDER',
     email: 'qa-test@rbr-talleres.test',
   },
   presupuesto: {
@@ -16,7 +16,7 @@ export const bookingFixture = {
     vehicle: 'Ford Focus 2019',
     description: 'Revisión general de frenos y amortiguadores',
     name: 'Test Presupuesto QA',
-    phone: '+34 600 333 444',
+    phone: 'PHONE_PLACEHOLDER',
     email: 'qa-presupuesto@rbr-talleres.test',
   },
 } as const;

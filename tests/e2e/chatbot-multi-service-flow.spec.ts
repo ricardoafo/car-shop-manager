@@ -91,7 +91,7 @@ test.describe('Chatbot multi-service golden path', () => {
     await page.keyboard.press('Enter');
 
     await page.getByPlaceholder(/Escribe aquí/i).waitFor({ timeout: 5_000 });
-    await page.getByPlaceholder(/Escribe aquí/i).fill('+34 600 222 333');
+    await page.getByPlaceholder(/Escribe aquí/i).fill('PHONE_PLACEHOLDER');
     await page.keyboard.press('Enter');
 
     await page.getByPlaceholder(/Escribe aquí/i).waitFor({ timeout: 5_000 });
@@ -182,7 +182,7 @@ test.describe('Chatbot multi-service golden path', () => {
     await page.keyboard.press('Enter');
 
     await page.getByPlaceholder(/Escribe aquí/i).waitFor({ timeout: 5_000 });
-    await page.getByPlaceholder(/Escribe aquí/i).fill('+34 600 444 555');
+    await page.getByPlaceholder(/Escribe aquí/i).fill('PHONE_PLACEHOLDER');
     await page.keyboard.press('Enter');
 
     await page.getByPlaceholder(/Escribe aquí/i).waitFor({ timeout: 5_000 });

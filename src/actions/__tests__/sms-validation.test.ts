@@ -22,7 +22,7 @@ describe('sendSms — input validation (Zod 4 issue path)', () => {
   });
 
   it('returns the first Zod issue message on empty message', async () => {
-    const result = await sendSms({ toPhone: '+34600000000', message: '' });
+    const result = await sendSms({ toPhone: 'PHONE_PLACEHOLDER', message: '' });
     expect(result.ok).toBe(false);
     if (!result.ok) {
       // First issue is the min(1) on `message` — Zod's default message
@@ -31,7 +31,7 @@ describe('sendSms — input validation (Zod 4 issue path)', () => {
   });
 
   it('returns issue message on message exceeding 480 chars (3-SMS limit)', async () => {
-    const result = await sendSms({ toPhone: '+34600000000', message: 'x'.repeat(481) });
+    const result = await sendSms({ toPhone: 'PHONE_PLACEHOLDER', message: 'x'.repeat(481) });
     expect(result).toEqual({ ok: false, error: 'Mensaje demasiado largo (máx 3 SMS)' });
   });
 });

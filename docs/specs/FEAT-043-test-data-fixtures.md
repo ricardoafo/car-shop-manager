@@ -31,7 +31,7 @@ Same seed is used by Playwright E2E suites, the design team's demo, the QA pipel
 
 ## Constraints
 
-- **Legal**: synthetic data only. No real names, phones, emails. Phone numbers use `+34 6XX XXX XXX` Spanish mobile format with the second-third digits in `[0-9][0-9]` but the full number checked against a deny-list of real numbers.
+- **Legal**: synthetic data only. No real names, phones, emails. Phone numbers use `PHONE_PLACEHOLDER` Spanish mobile format with the second-third digits in `[0-9][0-9]` but the full number checked against a deny-list of real numbers.
 - **Tenant isolation**: every row written includes `tenant_id` matching the `--tenant` argument; assert no cross-tenant rows exist after seed.
 - **Order**: the script writes `consent_log` BEFORE the customer it belongs to (FK is logical, but the temporal order satisfies the LOPDGDD invariant in F2 of the rubric).
 - **Idempotency**: re-running the seed wipes first via PocketBase's collection API, scoped by `tenant_id`. Other tenants are untouched.

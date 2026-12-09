@@ -3,9 +3,6 @@
 .env.local
 .env.*.local
 
-# Infra runtime secrets — template (.env.tst.example) is committed; the real file is not
-infra/.env.tst
-
 # Dependencies
 node_modules/
 
@@ -20,6 +17,7 @@ pb_data/
 # bash script picks the right OS/arch on each environment.
 /pocketbase
 /pocketbase.exe
+/.pocketbase-venv/
 
 # Auto-generated PB collection-creation migrations (per-environment IDs).
 # Hand-written migrations (named e.g. YYYYMMDD_*.js or *_add_*.js) are tracked.
@@ -62,13 +60,5 @@ public/swe-worker-*.js.map
 # Local scratch — design specs, diagnostic scripts, audit notes (never commit)
 tmp/
 
-# Claude Code scheduled-task lock — runtime state, not source
-.claude/scheduled_tasks.lock
-
-# Personal AI dev framework — lives off-repo per ADR-013.
-# Agent charters, path-scoped rules, and skill bundles are personal workflow,
-# not project artifact. Source of truth is ~/.claude/ (per-user); engram holds
-# the compact runtime projections.
-.claude/agents/
-.claude/rules/
-.claude/skills/
+# Local editor and tool settings
+.claude/

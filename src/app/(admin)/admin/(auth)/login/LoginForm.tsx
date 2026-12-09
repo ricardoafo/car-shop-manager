@@ -31,7 +31,7 @@ export function LoginForm() {
           type="email"
           autoComplete="email"
           required
-          placeholder="admin@tallerrbr.es"
+          placeholder="admin@talleresribera.example"
           className={cn(
             'w-full h-10 px-3 rounded-lg border border-border bg-muted text-sm text-foreground',
             'placeholder:text-muted-foreground',

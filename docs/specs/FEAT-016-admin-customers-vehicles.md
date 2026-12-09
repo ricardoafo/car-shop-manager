@@ -32,7 +32,7 @@ Give the owner a complete view of every customer and their vehicles. A returning
 ```
 ┌──────────────────────────────────────────────────┐
 │ Carlos García                     [SMS] [+ Cita] │
-│ 📧 carlos@mail.com  📞 600-123-456               │
+│ 📧 cliente@example.com  📞 PHONE_PLACEHOLDER               │
 │ Primera visita: 12 Mar 2024 · Última: 2 Abr 2026 │
 │ 12 visitas · €1.247 total                        │
 ├──────────────────────────────────────────────────┤

@@ -9,6 +9,3 @@ local classifier in `src/lib/nlp/classifier.ts`; anything it cannot match gets
 
 Why: the app must run fully offline and without third-party keys, and every
 answer the bot gives should be predictable and testable from the flow file.
-
-Also in this change: fonts are bundled with `next/font/local` (SIL OFL files in
-`src/app/fonts`) instead of being fetched at build time.
