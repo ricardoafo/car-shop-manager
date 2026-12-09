@@ -10,8 +10,7 @@ rules (cookie consent, legal pages, IVA-inclusive prices).
 back office without a big monthly bill. It is a personal project, built and run by
 the repository owner.
 
-**Status:** working prototype with one demo tenant in `clients/`. Planned work is in
-[ROADMAP.md](ROADMAP.md) and the specs under [`docs/specs/`](docs/specs/).
+**Status:** working prototype with one demo tenant in `clients/`. Planned work is in [ROADMAP.md](ROADMAP.md).
 
 ## Stack
 
