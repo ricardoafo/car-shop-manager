@@ -27,7 +27,7 @@ vi.mock('@/lib/config', () => ({
       geo: { lat: 37.6000, lng: -0.9800 },
     },
     contact: {
-      phone: '+34 968 12 34 56',
+      phone: 'PHONE_PLACEHOLDER',
       email: 'info@talleres-ribera.test',
       googleMapsUrl: 'https://maps.example.test/cartagena',
     },

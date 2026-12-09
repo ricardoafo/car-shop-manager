@@ -8,7 +8,6 @@ Planned work, roughly in priority order. Each item links to its spec in
 | Item | Spec | Size |
 |---|---|---|
 | Fix the admin "Nueva cita" button (404 today) and finish the admin calendar: slots from opening hours, holidays, full slots refused, cancel frees the slot | [FEAT-015](docs/specs/FEAT-015-admin-calendar.md) | 4-6 h |
-| Rate limiting and abuse defense for booking, chatbot and contact forms | [FEAT-034](docs/specs/FEAT-034-rate-limiting-abuse-defense.md) | 3-5 h |
 | Fake email and SMS provider for local dev, with an outbox view in admin | [FEAT-018](docs/specs/FEAT-018-admin-comms.md) | 3-5 h |
 | Test data fixtures (`seed:tenant`) | [FEAT-043](docs/specs/FEAT-043-test-data-fixtures.md) | 2-4 h |
 

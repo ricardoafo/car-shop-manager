@@ -142,4 +142,3 @@ Land via BUG-007 fix already, but extend in this PR:
 - Visual regression baseline against bundle (separate spec)
 - Performance budgets (LCP, INP) — separate spec
 - A11y audit pass with axe-playwright — separate spec
-- Load tests (covered in FEAT-034)

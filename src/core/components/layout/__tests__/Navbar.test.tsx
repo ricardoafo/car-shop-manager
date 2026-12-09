@@ -24,7 +24,7 @@ const fixture: LocalBusiness = {
     country: 'ES',
     geo: { lat: 0, lng: 0 },
   },
-  contact: { phone: '+34 600 100 200', email: 'a@b.c' },
+  contact: { phone: 'PHONE_PLACEHOLDER', email: 'a@b.c' },
   branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'sans-serif' },
   services: [],
   operatingHours: [],
@@ -61,7 +61,7 @@ describe('Navbar — FEAT-038 contract', () => {
   });
 
   it('exposes a tel: link with the configured phone', () => {
-    expect(html).toMatch(/href="tel:\+34 600 100 200"/);
+    expect(html).toMatch(/href="tel:PHONE_PLACEHOLDER"/);
   });
 
   it('renders the "Reservar cita" CTA wired to the chat trigger', () => {

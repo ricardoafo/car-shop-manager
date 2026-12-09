@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import tenantConfig from '../../clients/talleres-ribera/config.json';
 
 /**
  * Smoke suite — runs in CI on every PR (4-shard matrix per FEAT-041).
@@ -33,13 +34,19 @@ test.describe('Smoke — production critical path', () => {
   });
 
   test('WhatsApp link points to configured number', async ({ page }) => {
-    const wa = page.getByRole('link', { name: /WhatsApp/i }).first();
-    await expect(wa).toHaveAttribute('href', /wa\.me\/34600000999/);
+    const digits = (tenantConfig.contact.whatsapp ?? '').replace(/\D/g, '');
+    const wa = page.getByRole('link', { name: /WhatsApp/i });
+    if (digits) {
+      await expect(wa.first()).toHaveAttribute('href', `https://wa.me/${digits}`);
+    } else {
+      // A placeholder with no digits means no WhatsApp number: no link is shown.
+      await expect(wa).toHaveCount(0);
+    }
   });
 
   test('phone link uses tel: scheme', async ({ page }) => {
     const tel = page.locator('a[href^="tel:"]').first();
-    await expect(tel).toHaveAttribute('href', /^tel:\+?\d/);
+    await expect(tel).toHaveAttribute('href', `tel:${tenantConfig.contact.phone.replace(/\s/g, '')}`);
   });
 
   test('chatbot FAB is reachable', async ({ page }) => {

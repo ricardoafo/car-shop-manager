@@ -151,7 +151,7 @@ export function QuoteForm({ ivaRate, validUntilLabel }: QuoteFormProps) {
               type="tel"
               value={form.customer_phone}
               onChange={(e) => handleField('customer_phone', e.target.value)}
-              placeholder="+34 600 000 000"
+              placeholder="Teléfono"
               className={inputCls}
             />
           </Field>

@@ -4,7 +4,7 @@ services:
     restart: unless-stopped
     # No host ports. The edge router (docker-compose.edge.yml) owns 80/443
     # and reaches this caddy via the shared `rbr_edge` network using the
-    # `tst-caddy` alias. See FEAT-057 / docs/runbooks/fake-pro-bootstrap.md.
+    # `tst-caddy` alias.
     expose:
       - "80"
     volumes:
