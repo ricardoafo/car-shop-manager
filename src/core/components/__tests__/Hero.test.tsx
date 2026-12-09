@@ -16,7 +16,7 @@ const baseConfig: LocalBusiness = {
     geo: { lat: 0, lng: 0 },
   },
   contact: { phone: '+34 600 000 999', email: 'a@b.c' },
-  branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'sans-serif' },
+  branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'font-placeholder' },
   services: [],
   operatingHours: [],
   privacyPolicy: { url: '', version: '0.0.0', hash: '0'.repeat(64) },

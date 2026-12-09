@@ -1,9 +1,8 @@
 @import "tailwindcss";
 
 /* ──────────────────────────────────────────────────────────────────────
-   FEAT-038 PR 5 — Cross-document View Transitions.
-   Opts every same-origin navigation into a smooth transition. Unsupported
-   browsers (Firefox today) ignore the at-rule and navigate normally.
+   Cross-document view transitions for same-origin navigation.
+   Browsers without support ignore this at-rule.
    ────────────────────────────────────────────────────────────────────── */
 @view-transition {
   navigation: auto;

@@ -20,7 +20,7 @@ vi.mock('@/lib/config', () => ({
       email: 'info@talleres-ribera.test',
       googleMapsUrl: 'https://maps.example.test/cartagena',
     },
-    branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'sans-serif' },
+    branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'font-placeholder' },
     services: [],
     operatingHours: [],
     privacyPolicy: { url: '', version: '0.0.0', hash: '0'.repeat(64) },

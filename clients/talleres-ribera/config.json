@@ -24,7 +24,7 @@
     "primaryColor": "#1a1a2e",
     "secondaryColor": "#e94560",
     "accentColor": "#f5a623",
-    "fontFamily": "Inter, sans-serif",
+    "fontFamily": "font-placeholder",
     "logoUrl": "/clients/talleres-ribera/logo.png"
   },
   "services": [

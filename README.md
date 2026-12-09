@@ -49,9 +49,7 @@ npm run build:docker  # next build only (used in Dockerfile)
 
 ## Deployment
 
-- See [`docs/infra/runbook.md`](docs/infra/runbook.md) for first-deploy, secret rotation, rollback, and disaster recovery.
-- See [`docs/infra/github-setup.md`](docs/infra/github-setup.md) for required GitHub Actions secrets and branch protection rules.
-- Push to `main` → auto-deploy to `tst.<your-domain>` via GitHub Actions.
+There is no deploy pipeline in this repository. `Dockerfile` and `infra/` show how the app is packaged.
 
 ## Multi-tenant architecture
 

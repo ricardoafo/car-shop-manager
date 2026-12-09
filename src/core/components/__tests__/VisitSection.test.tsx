@@ -41,7 +41,7 @@ const makeFixture = (overrides: Partial<LocalBusiness> = {}): LocalBusiness => (
   branding: {
     primaryColor: '#000',
     secondaryColor: '#000',
-    fontFamily: 'sans-serif',
+    fontFamily: 'font-placeholder',
   },
   services: [],
   operatingHours: RBR_HOURS,

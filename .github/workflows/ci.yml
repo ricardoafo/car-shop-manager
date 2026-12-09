@@ -117,8 +117,8 @@ jobs:
             echo "::notice::next-cache: MISS (cold build)"
           fi
       # `npm run build:docker` is `next build` only — skips schemas:sync (needs
-      # PocketBase, not available in CI). Same command runs inside the deploy
-      # Docker stage, so a green run here means tst will deploy.
+      # PocketBase, not available in CI). Same command runs inside the
+      # Docker build stage.
       - run: npm run build:docker
         env:
           NEXT_TELEMETRY_DISABLED: "1"
@@ -635,7 +635,7 @@ jobs:
           ACTUAL_TAG="v1.59.1-jammy"
           if [ "$EXPECTED_TAG" != "$ACTUAL_TAG" ]; then
             echo "::error::Playwright npm version ($PKG_VERSION) does not match container tag ($ACTUAL_TAG)."
-            echo "Bump 'mcr.microsoft.com/playwright:$EXPECTED_TAG' in .github/workflows/ci.yml + deploy.yml + deploy-pro.yml."
+            echo "Bump 'mcr.microsoft.com/playwright:$EXPECTED_TAG' in .github/workflows/ci.yml."
             exit 1
           fi
       - name: Run smoke + regression suites
