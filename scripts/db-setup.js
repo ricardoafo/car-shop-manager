@@ -501,7 +501,7 @@ async function main() {
   const configEntries = [
     { key: 'iva_rate',                    value: '0.21' },
     { key: 'business_name',               value: 'Talleres Ribera' },
-    { key: 'business_phone',              value: '+34 968 000 000' },
+    { key: 'business_phone',              value: 'PHONE_PLACEHOLDER' },
     { key: 'itv_reminder_days',           value: '30' },
     { key: 'oil_change_km_mineral',       value: '7500' },
     { key: 'oil_change_km_semi',          value: '10000' },
