@@ -15,16 +15,16 @@
     "geo": { "lat": 37.6000, "lng": -0.9800 }
   },
   "contact": {
-    "phone": "+34 600 000 999",
+    "phone": "PHONE_PLACEHOLDER",
     "email": "info@talleresribera.example",
-    "whatsapp": "+34 600 000 999",
+    "whatsapp": "PHONE_PLACEHOLDER",
     "googleMapsUrl": "https://www.google.com/maps/place/Calle+Mayor,+12,+30300+Cartagena,+Murcia"
   },
   "branding": {
     "primaryColor": "#1a1a2e",
     "secondaryColor": "#e94560",
     "accentColor": "#f5a623",
-    "fontFamily": "font-placeholder",
+    "fontFamily": "Inter, sans-serif",
     "logoUrl": "/clients/talleres-ribera/logo.png"
   },
   "services": [

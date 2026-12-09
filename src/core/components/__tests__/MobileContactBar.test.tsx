@@ -2,12 +2,12 @@ import { describe, it, expect } from 'vitest';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { MobileContactBar } from '../MobileContactBar';
 
-const PHONE = '+34 600 000 999';
+const PHONE = 'PHONE PLACEHOLDER';
 
 describe('MobileContactBar — tap targets', () => {
   it('renders a tel: link using the phone with whitespace stripped', () => {
     const html = renderToStaticMarkup(<MobileContactBar phone={PHONE} />);
-    expect(html).toContain('href="tel:+34600000999"');
+    expect(html).toContain('href="tel:PHONEPLACEHOLDER"');
   });
 
   it('renders Llamar label', () => {
@@ -17,9 +17,9 @@ describe('MobileContactBar — tap targets', () => {
 
   it('renders WhatsApp link with non-digits stripped when whatsapp is provided', () => {
     const html = renderToStaticMarkup(
-      <MobileContactBar phone={PHONE} whatsapp="+34 600 000 999" />,
+      <MobileContactBar phone={PHONE} whatsapp="WA 1 2 3" />,
     );
-    expect(html).toContain('href="https://wa.me/34600000999"');
+    expect(html).toContain('href="https://wa.me/123"');
     expect(html).toContain('WhatsApp');
   });
 
@@ -67,7 +67,7 @@ describe('MobileContactBar — accessibility labels', () => {
 
   it('whatsapp link opens in a new tab with safe rel attributes', () => {
     const html = renderToStaticMarkup(
-      <MobileContactBar phone={PHONE} whatsapp="+34600000999" />,
+      <MobileContactBar phone={PHONE} whatsapp="WA123" />,
     );
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noopener noreferrer"');

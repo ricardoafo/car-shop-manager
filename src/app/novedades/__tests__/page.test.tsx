@@ -16,11 +16,11 @@ vi.mock('@/lib/config', () => ({
       geo: { lat: 37.6000, lng: -0.9800 },
     },
     contact: {
-      phone: '+34 968 12 34 56',
+      phone: 'PHONE_PLACEHOLDER',
       email: 'info@talleres-ribera.test',
       googleMapsUrl: 'https://maps.example.test/cartagena',
     },
-    branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'font-placeholder' },
+    branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'sans-serif' },
     services: [],
     operatingHours: [],
     privacyPolicy: { url: '', version: '0.0.0', hash: '0'.repeat(64) },

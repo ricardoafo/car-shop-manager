@@ -15,8 +15,8 @@ const baseConfig: LocalBusiness = {
     country: 'ES',
     geo: { lat: 0, lng: 0 },
   },
-  contact: { phone: '+34 600 000 999', email: 'a@b.c' },
-  branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'font-placeholder' },
+  contact: { phone: 'PHONE_PLACEHOLDER', email: 'a@b.c' },
+  branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'sans-serif' },
   services: [],
   operatingHours: [],
   privacyPolicy: { url: '', version: '0.0.0', hash: '0'.repeat(64) },
@@ -37,15 +37,15 @@ describe('Hero — CTA stack', () => {
 
   it('renders the Llamar tel: link from config.contact.phone', () => {
     const html = renderToStaticMarkup(<Hero config={baseConfig} nextSlot={null} {...heroDefaults} />);
-    expect(html).toContain('href="tel:+34 600 000 999"');
+    expect(html).toContain('href="tel:PHONE_PLACEHOLDER"');
     expect(html).toContain('Llamar ahora');
   });
 
   it('renders a WhatsApp CTA when contact.whatsapp is present, with non-digits stripped', () => {
     const html = renderToStaticMarkup(
-      <Hero config={{ ...baseConfig, contact: { ...baseConfig.contact, whatsapp: '+34 600 000 999' } }} nextSlot={null} {...heroDefaults} />,
+      <Hero config={{ ...baseConfig, contact: { ...baseConfig.contact, whatsapp: 'WA 1 2 3' } }} nextSlot={null} {...heroDefaults} />,
     );
-    expect(html).toContain('href="https://wa.me/34600000999"');
+    expect(html).toContain('href="https://wa.me/123"');
     expect(html).toContain('WhatsApp');
     expect(html).toContain('aria-label="Escribir por WhatsApp"');
   });
@@ -58,7 +58,7 @@ describe('Hero — CTA stack', () => {
 
   it('WhatsApp link opens in a new tab with safe rel attributes', () => {
     const html = renderToStaticMarkup(
-      <Hero config={{ ...baseConfig, contact: { ...baseConfig.contact, whatsapp: '+34600000999' } }} nextSlot={null} {...heroDefaults} />,
+      <Hero config={{ ...baseConfig, contact: { ...baseConfig.contact, whatsapp: 'WA123' } }} nextSlot={null} {...heroDefaults} />,
     );
     expect(html).toContain('target="_blank"');
     expect(html).toContain('rel="noopener noreferrer"');

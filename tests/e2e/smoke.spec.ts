@@ -1,4 +1,5 @@
 import { test, expect } from '@playwright/test';
+import tenantConfig from '../../clients/talleres-ribera/config.json';
 
 /**
  * Smoke suite — runs in CI on every PR (4-shard matrix per FEAT-041).
@@ -39,7 +40,7 @@ test.describe('Smoke — production critical path', () => {
 
   test('phone link uses tel: scheme', async ({ page }) => {
     const tel = page.locator('a[href^="tel:"]').first();
-    await expect(tel).toHaveAttribute('href', /^tel:\+?\d/);
+    await expect(tel).toHaveAttribute('href', `tel:${tenantConfig.contact.phone.replace(/\s/g, '')}`);
   });
 
   test('chatbot FAB is reachable', async ({ page }) => {

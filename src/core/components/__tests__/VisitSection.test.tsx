@@ -33,15 +33,15 @@ const makeFixture = (overrides: Partial<LocalBusiness> = {}): LocalBusiness => (
     geo: { lat: 0, lng: 0 },
   },
   contact: {
-    phone: '+34 999 999 999',
+    phone: 'PHONE PLACEHOLDER',
     email: 'info@fixture.test',
-    whatsapp: '+34 600000000',
+    whatsapp: 'WA 1 2 3',
     googleMapsUrl: 'https://maps.example.test/place/fixture',
   },
   branding: {
     primaryColor: '#000',
     secondaryColor: '#000',
-    fontFamily: 'font-placeholder',
+    fontFamily: 'sans-serif',
   },
   services: [],
   operatingHours: RBR_HOURS,
@@ -87,8 +87,8 @@ describe('VisitSection — BUG-014 regression', () => {
   it('renders a tel: link on the visible phone number (V1 — tap-to-call)', () => {
     const html = renderToStaticMarkup(<VisitSection config={makeFixture()} />);
     // Phone is wrapped in <a href="tel:..."> with non-digits-and-+-stripped target.
-    expect(html).toContain('href="tel:+34999999999"');
-    expect(html).toContain('aria-label="Llamar al +34 999 999 999"');
+    expect(html).toContain('href="tel:PHONEPLACEHOLDER"');
+    expect(html).toContain('aria-label="Llamar al PHONE PLACEHOLDER"');
   });
 
   it('renders an inline "Llamar ahora" CTA next to "Escribir por WhatsApp"', () => {
@@ -104,7 +104,7 @@ describe('VisitSection — BUG-014 regression', () => {
       <VisitSection
         config={makeFixture({
           contact: {
-            phone: '+34 999 999 999',
+            phone: 'PHONE PLACEHOLDER',
             email: 'a@b.c',
             googleMapsUrl: 'https://maps.example.test/x',
           },

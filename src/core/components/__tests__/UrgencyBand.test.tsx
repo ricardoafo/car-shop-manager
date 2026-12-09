@@ -18,8 +18,8 @@ const fixture: LocalBusiness = {
     street: 'X', city: 'X', postalCode: '00000',
     region: 'X', country: 'ES', geo: { lat: 0, lng: 0 },
   },
-  contact: { phone: '+34 968 123 456', email: 'a@b.c' },
-  branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'font-placeholder' },
+  contact: { phone: 'PHONE PLACEHOLDER', email: 'a@b.c' },
+  branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'sans-serif' },
   services: [],
   operatingHours: [],
   privacyPolicy: { url: '', version: '0.0.0', hash: '0'.repeat(64) },
@@ -44,22 +44,22 @@ describe('UrgencyBand — F2', () => {
 
   it('renders the workshop phone as a tel: link with stripped whitespace', () => {
     const html = renderToStaticMarkup(<UrgencyBand config={fixture} />);
-    expect(html).toContain('href="tel:+34968123456"');
+    expect(html).toContain('href="tel:PHONEPLACEHOLDER"');
     // Visible text retains the formatted number — accessibility + readability.
-    expect(html).toContain('+34 968 123 456');
+    expect(html).toContain('PHONE PLACEHOLDER');
   });
 
   it('sources phone from config.contact.phone (no hardcoded number)', () => {
-    const altered = { ...fixture, contact: { ...fixture.contact, phone: '+34 600 000 000' } };
+    const altered = { ...fixture, contact: { ...fixture.contact, phone: 'OTHER PLACEHOLDER' } };
     const html = renderToStaticMarkup(<UrgencyBand config={altered} />);
-    expect(html).toContain('href="tel:+34600000000"');
-    expect(html).toContain('+34 600 000 000');
-    expect(html).not.toContain('968 123 456');
+    expect(html).toContain('href="tel:OTHERPLACEHOLDER"');
+    expect(html).toContain('OTHER PLACEHOLDER');
+    expect(html).not.toContain('PHONE PLACEHOLDER');
   });
 
   it('aria-label on the tel link names the number for screen readers', () => {
     const html = renderToStaticMarkup(<UrgencyBand config={fixture} />);
-    expect(html).toContain('aria-label="Llamar al +34 968 123 456"');
+    expect(html).toContain('aria-label="Llamar al PHONE PLACEHOLDER"');
   });
 
   it('does not leak email or other contact fields in the rendered band', () => {
