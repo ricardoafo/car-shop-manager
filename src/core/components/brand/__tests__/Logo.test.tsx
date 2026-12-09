@@ -25,12 +25,10 @@ describe('Logo — FEAT-038 Direction A (punch-stamp)', () => {
     expect(html).toContain('rbr-logo--stamp');
   });
 
-  it('renders piston-l and piston-r groups + ring-sweep elements', () => {
+  it('draws the tenant letters, not another brand', () => {
     const html = renderToStaticMarkup(<Logo />);
-    expect(html).toContain('piston-l');
-    expect(html).toContain('piston-r');
-    expect(html).toContain('ring-sweep-l');
-    expect(html).toContain('ring-sweep-r');
+    expect(html).toContain('>RBR</text>');
+    expect(renderToStaticMarkup(<Logo wordmark="XYZ" />)).toContain('>XYZ</text>');
   });
 
   it('uses the punch-stamp filter on filled glyphs (default size >= 32)', () => {
@@ -57,12 +55,6 @@ describe('Logo — FEAT-038 Direction A (punch-stamp)', () => {
     const html = renderToStaticMarkup(<Logo variant="lockup" />);
     expect(html).not.toContain('Cartagena');
     expect(html).not.toContain('Est.');
-  });
-
-  it('rotates pistons so tops converge to the apex (reads as A, not V/H)', () => {
-    const html = renderToStaticMarkup(<Logo />);
-    expect(html).toMatch(/rotate\(18\s+32\s+100\)/);
-    expect(html).toMatch(/rotate\(-18\s+76\s+100\)/);
   });
 
   it('honours custom ariaLabel for non-default placements', () => {

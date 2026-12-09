@@ -4,7 +4,7 @@ Project facts for the Car Shop Manager repo. AI-tooling and orchestrator behavio
 
 ## Stack
 
-Next.js 15 (App Router) · Tailwind v4 · PocketBase · TypeScript strict · Zod · Resend · Playwright · Vitest
+Next.js 16 (App Router) · Tailwind v4 · PocketBase · TypeScript strict · Zod · Resend · Playwright · Vitest
 
 ## Commands
 
