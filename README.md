@@ -23,9 +23,9 @@ the repository owner.
 ## Local development
 
 Requires Node 24 (see `.nvmrc`) and the PocketBase binary in the repo root
-(`scripts/setup-pocketbase.sh` downloads it; on a machine without internet, copy
-the `pocketbase` binary in by hand). Fonts are bundled, so `npm run build` needs
-no network once packages are installed.
+(`npm run pb:setup` fetches it: from the `pocketbase-bin` Python package if pip
+can reach a package index, otherwise from the PocketBase releases page).
+`npm run build` needs no network once packages are installed.
 
 ```bash
 cp .env.example .env.local   # demo tenant: talleres-ribera
@@ -44,12 +44,12 @@ npm run lint          # ESLint
 npm run flows:validate # Validate chatbot_flow.json files
 npm run e2e           # Playwright E2E (requires dev server)
 npm run build         # schemas:sync + next build (local)
-npm run build:docker  # next build only (used in Dockerfile)
+npm run build:docker  # next build only (skips schemas:sync)
 ```
 
 ## Deployment
 
-There is no deploy pipeline in this repository. `Dockerfile` and `infra/` show how the app is packaged.
+There is no deploy pipeline in this repository.
 
 ## Multi-tenant architecture
 

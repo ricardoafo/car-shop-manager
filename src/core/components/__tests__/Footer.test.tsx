@@ -26,7 +26,7 @@ const fixture: LocalBusiness = {
     country: 'ES',
     geo: { lat: 0, lng: 0 },
   },
-  contact: { phone: '+34 0', email: 'a@b.c' },
+  contact: { phone: 'PHONE_PLACEHOLDER', email: 'a@b.c' },
   branding: { primaryColor: '#000', secondaryColor: '#000', fontFamily: 'sans-serif' },
   services: [],
   operatingHours: [],

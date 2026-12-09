@@ -78,7 +78,7 @@ export function StepGuest({ policyUrl, policyVersion, policyHash, onComplete }: 
           type="tel"
           value={phone}
           onChange={setPhone}
-          placeholder="Ej. 612 345 678"
+          placeholder="Tu teléfono"
           error={errors.phone}
           autoComplete="tel"
           inputMode="tel"

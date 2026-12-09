@@ -211,7 +211,7 @@ The complete matrix of every gate, where it runs, what it blocks, and how to byp
 ## 5. Test data management
 
 - **Factories over fixtures.** Each test creates its own tenant via `seed-tenant.ts`-style helper, then deletes in `afterEach`. No shared global state.
-- **PII rules:** test data uses `*.example.test` emails, `+346000000XX` phone numbers, customer names from a fixed list (`Ana Test`, `Juan Test`, etc.). NO real customer data, NO production exports, NO names from real Spain auto-shop records.
+- **PII rules:** test data uses `*.example.test` emails, `PHONE_PLACEHOLDER` phone numbers, customer names from a fixed list (`Ana Test`, `Juan Test`, etc.). NO real customer data, NO production exports, NO names from real Spain auto-shop records.
 - **Tenant isolation:** every integration / E2E test seeds its own tenant with a `test-iso-${Date.now()}` slug. Cleanup in `afterEach` deletes the tenant and cascades to all child rows.
 - **No prod data in any test ever.** Lint rule `no-prod-data-in-tests` (PR 3) scans for likely-real emails (gmail.com without `+test`), real phone prefixes, etc.
 

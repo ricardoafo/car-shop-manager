@@ -76,7 +76,7 @@ describe('VisitSection — BUG-014 regression', () => {
     const html = renderToStaticMarkup(
       <VisitSection
         config={makeFixture({
-          contact: { phone: '+34 0', email: 'a@b.c' },
+          contact: { phone: 'PHONE_PLACEHOLDER', email: 'a@b.c' },
         })}
       />,
     );

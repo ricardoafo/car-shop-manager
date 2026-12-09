@@ -1,30 +1,12 @@
 import type { Metadata, Viewport } from 'next';
 import { GeistSans } from 'geist/font/sans';
 import { GeistMono } from 'geist/font/mono';
-import localFont from 'next/font/local';
 import { ThemeProvider } from 'next-themes';
 import { CookieBanner } from '@/core/components/CookieBanner';
 import { InstallPrompt } from '@/core/components/pwa/InstallPrompt';
 import { loadClientConfig } from '@/lib/config';
 import { getTenantId } from '@/lib/tenant';
 import './globals.css';
-
-// Fonts are bundled (SIL OFL 1.1, see src/app/fonts) so builds work offline.
-const archivoBlack = localFont({
-  src: './fonts/archivo-black-latin-400-normal.woff2',
-  weight: '400',
-  display: 'swap',
-  variable: '--font-archivo-black',
-});
-
-const archivo = localFont({
-  src: [
-    { path: './fonts/archivo-latin-400-normal.woff2', weight: '400', style: 'normal' },
-    { path: './fonts/archivo-latin-500-normal.woff2', weight: '500', style: 'normal' },
-  ],
-  display: 'swap',
-  variable: '--font-archivo',
-});
 
 const TENANT_ID = getTenantId();
 const config = loadClientConfig(TENANT_ID);
@@ -50,7 +32,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="es"
       suppressHydrationWarning
-      className={`${GeistSans.variable} ${GeistMono.variable} ${archivoBlack.variable} ${archivo.variable}`}
+      className={`${GeistSans.variable} ${GeistMono.variable}`}
     >
       <body className="bg-background text-foreground antialiased">
         <ThemeProvider attribute="data-theme" defaultTheme="light" enableSystem={false}>

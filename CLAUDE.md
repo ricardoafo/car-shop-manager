@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Project facts for the Car Shop Manager repo. AI-tooling and orchestrator behaviour live off-repo per [ADR-013](docs/adr/ADR-013-personal-framework-off-repo.md).
+Project facts for the Car Shop Manager repo.
 
 ## Stack
 
@@ -54,7 +54,6 @@ Never commit to `main` directly. Never force-push. Never skip hooks (`--no-verif
 | `docs/adr/` | Architecture Decision Records (permanent) |
 | `docs/decisions/` | Lighter, reversible decisions |
 | `docs/contracts/` | Project invariants — severity rubric, IVA contract, tenant isolation rules |
-| `docs/qa-reports/` | QA run summaries, one per session |
 
 File bugs using `docs/bugs/_TEMPLATE.md`. File ADRs using `docs/adr/_TEMPLATE.md`. **Bug lifecycle**: `open` → `wip` → `fixed` → `closed`.
 
@@ -63,9 +62,4 @@ File bugs using `docs/bugs/_TEMPLATE.md`. File ADRs using `docs/adr/_TEMPLATE.md
 | Trigger | Action |
 |---|---|
 | Pre-commit | `type-check` + `test` (LOCAL) |
-| `Stop` hook | `npm run type-check` — non-zero exit = task NOT done |
 | CI on PR | `security-gate.yml` (deterministic grep) + `test-deletion-guard.yml` + `pr-template-check.yml` |
-
-## AI tooling
-
-Personal AI tooling — agent charters, path-scoped rules, skill bundles — lives off-repo per [ADR-013](docs/adr/ADR-013-personal-framework-off-repo.md). Source of truth is `~/.claude/`; engram holds the compact runtime projections. The repo does not assume any particular AI toolchain — all quality gates (`security-gate.yml`, `test-deletion-guard.yml`, `pr-template-check.yml`) are deterministic CI checks that run without AI knowledge.

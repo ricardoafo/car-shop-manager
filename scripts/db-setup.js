@@ -607,7 +607,7 @@ async function main() {
 
   // --- Seed: Staff (initial owner account) ---
   console.log('\n--- Seed: staff ---');
-  const staffEmail = process.env.STAFF_OWNER_EMAIL || process.env.POCKETBASE_ADMIN_EMAIL || 'owner@tallerrbr.es';
+  const staffEmail = process.env.STAFF_OWNER_EMAIL || process.env.POCKETBASE_ADMIN_EMAIL || 'owner@talleresribera.example';
   const staffPassword = process.env.STAFF_OWNER_PASSWORD || process.env.POCKETBASE_ADMIN_PASSWORD || 'ChangeMe1234!';
 
   const staffCount = await getCount('staff', `tenant_id='${tenantId}'`, token);

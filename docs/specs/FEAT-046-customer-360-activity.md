@@ -21,7 +21,7 @@ The same audit infrastructure feeds the Vehicle 360 (history of one car) and the
 4. [ ] Vehicle detail page (`/admin/vehicles/[id]`) gets the same right-column Activity Feed scoped to that vehicle.
 5. [ ] Appointment detail (slide-over from FEAT-015) grows an Activity Feed tab.
 6. [ ] Each activity feed entry shows: actor avatar + name, action verb in Spanish ("editó", "envió", "marcó como Listo", "creó cita"), affected entity type, summary delta (≤ 80 chars), relative time ("hace 3 minutos"), absolute timestamp on hover.
-7. [ ] Field-level diffs render inline for `update` actions: e.g. "📞 Teléfono: 600-111-222 → 600-333-444".
+7. [ ] Field-level diffs render inline for `update` actions: e.g. "📞 Teléfono: PHONE_PLACEHOLDER → PHONE_PLACEHOLDER".
 8. [ ] System events (cron jobs, automated SMS, hash-chain anchors) appear with a robot avatar and `actor_kind: 'system'`.
 9. [ ] **Undo last action**: any activity entry whose `created` is within the last 30 minutes AND whose action is `update` or `transition` shows an "Undo" button. Clicking it replays the inverse mutation, writing a new `audit_log` row with `action: 'undo'` and a back-reference to the original `request_id`.
 10. [ ] Undo respects business invariants: if undoing would violate a constraint (e.g. undoing a status from `delivered` back to `ready` after a SMS was sent), the user gets a confirmation dialog explaining the side effects before proceeding.

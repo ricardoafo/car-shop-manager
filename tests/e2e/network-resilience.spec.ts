@@ -194,7 +194,7 @@ test.describe('Network resilience', () => {
     await page.keyboard.press('Enter');
 
     await page.getByPlaceholder(/Escribe aquí/i).waitFor({ timeout: 5000 });
-    await page.getByPlaceholder(/Escribe aquí/i).fill('+34 600 111 222');
+    await page.getByPlaceholder(/Escribe aquí/i).fill('PHONE_PLACEHOLDER');
     await page.keyboard.press('Enter');
 
     await page.getByPlaceholder(/Escribe aquí/i).waitFor({ timeout: 5000 });

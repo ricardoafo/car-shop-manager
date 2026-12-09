@@ -91,7 +91,7 @@ test.describe('Chatbot — core interactions', () => {
       await page.keyboard.press('Enter');
 
       await nameInput.waitFor({ timeout: 5000 });
-      await nameInput.fill('+34 600 000 000');
+      await nameInput.fill('PHONE_PLACEHOLDER');
       await page.keyboard.press('Enter');
 
       await nameInput.waitFor({ timeout: 5000 });

@@ -9,7 +9,6 @@ This directory is the single source of truth for project knowledge that isn't ex
 | [`bugs/`](bugs/) | Active bug reports filed by QA agent or devs | QA agent → Implementer |
 | [`adr/`](adr/) | Architecture Decision Records — permanent decisions with context | Architect agent |
 | [`decisions/`](decisions/) | Lighter decisions, experiments, reversible choices | Orchestrator |
-| [`qa-reports/`](qa-reports/) | QA run summaries — one file per session | QA agent |
 
 ## Bug lifecycle
 
