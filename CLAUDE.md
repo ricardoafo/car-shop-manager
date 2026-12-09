@@ -27,35 +27,22 @@ npm run flows:validate   # Validate chatbot_flow.json files
 
 - All PocketBase queries scope by `tenant_id`. Never interpolate user input into a filter string.
 - All magic numbers and tenant data live in the PocketBase `config` collection or `clients/<tenant>/config.json` — never hardcoded.
-- `basePrice` in DB and config is **NET**. Gross is computed at render and booking via `basePrice * (1 + ivaRate)`. Reference: [docs/contracts/severity-rubric.md](docs/contracts/severity-rubric.md) row F1.
-- Personal-data forms must record `consent_log.create()` before any other personal-data write. Reference: rubric row F2.
+- `basePrice` in DB and config is **NET**. Gross is computed at render and booking via `basePrice * (1 + ivaRate)`.
+- Personal-data forms must record `consent_log.create()` before any other personal-data write.
 
 ## Git workflow
 
 ```
 main            ← protected, always deployable
-feature/slug    ← new features (spec file required first)
+feature/slug    ← new features
 fix/BUG-XXX     ← bug fixes
 chore/topic     ← tooling, config, deps
-docs/topic      ← documentation only
 test/topic      ← tests only
 ```
 
 **Conventional commits** (enforced by hook — see `.gitmessage`). Format: `<type>(<scope>): <description>` — 72 char max, imperative, no period. Types: `feat | fix | chore | docs | test | refactor | style | ci`.
 
 Never commit to `main` directly. Never force-push. Never skip hooks (`--no-verify`).
-
-## Living docs
-
-| Path | Purpose |
-|---|---|
-| `docs/specs/` | Feature specs (FEAT-XXX-name.md) — required before implementation |
-| `docs/bugs/` | Bug reports. Prefix: `open-`, `wip-`, `fixed-`, `closed-` |
-| `docs/adr/` | Architecture Decision Records (permanent) |
-| `docs/decisions/` | Lighter, reversible decisions |
-| `docs/contracts/` | Project invariants — severity rubric, IVA contract, tenant isolation rules |
-
-File bugs using `docs/bugs/_TEMPLATE.md`. File ADRs using `docs/adr/_TEMPLATE.md`. **Bug lifecycle**: `open` → `wip` → `fixed` → `closed`.
 
 ## Quality gates
 
